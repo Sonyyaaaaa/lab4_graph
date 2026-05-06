@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>WebGL: Ящик з кришкою</title>
+    <!-- Підключаємо зовнішній файл стилів -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="webgl-canvas" width="600" height="600"></canvas>
+    
+    <div class="instructions">
+        <h3>Керування:</h3>
+        <p><b>Стрілки Вліво / Вправо:</b> Обертання ящика та кришки навколо осі Y</p>
+        <p><b>Стрілки Вгору / Вниз:</b> Відкрити / Закрити кришку</p>
+    </div>
+
+    <!-- Вершинний шейдер (загальний для обох програм) -->
+    <script id="vertex-shader" type="x-shader/x-vertex">
+        attribute vec3 a_position;
+        attribute vec3 a_color;
+        
+        uniform mat4 u_matrix;
+        
+        varying vec3 v_color;
+        
+        void main() {
+            gl_Position = u_matrix * vec4(a_position, 1.0);
+            v_color = a_color;
+        }
+    </script>
+
+    <!-- Фрагментний шейдер (загальний для обох програм) -->
+    <script id="fragment-shader" type="x-shader/x-fragment">
+        precision mediump float;
+        varying vec3 v_color;
+        
+        void main() {
+            gl_FragColor = vec4(v_color, 1.0);
+        }
+    </script>
+
+    <!-- Підключаємо зовнішній файл JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
